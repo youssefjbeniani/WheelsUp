@@ -6,6 +6,8 @@ The frontend uses React, TypeScript and Vite. Supabase provides Auth, PostgreSQL
 
 ## Run locally
 
+Before signing in, apply the [database migrations](supabase/migrations/) in filename order and set up an approved test staff account.
+
 Use a current Node.js 24 LTS release and npm. This checkout uses Vitest 5 and Vite 8.
 
 1. From this directory, install the locked dependencies with `npm ci`.
@@ -38,7 +40,7 @@ After cloning, review the hook and run `git config --local core.hooksPath .githo
 
 ## Backend and hosting
 
-- The database schema and its history live in `supabase/migrations/`. For a fresh development project, apply the migrations in order before using the frontend. Each school uses a separate Supabase project.
+- The database schema and its history live in `supabase/migrations/`. Each school uses a separate Supabase project.
 - Configure Auth with the frontend URL and allow redirects to `/auth/callback` and `/reset-password` on that origin. The local defaults are in [`supabase/config.toml`](supabase/config.toml). For Google and Apple sign-in, register `https://<project-ref>.supabase.co/auth/v1/callback` with the provider and configure that provider in Supabase.
 - Set `VITE_AI_ASSISTANT_ENABLED=true` to expose Secrétaire for staff. The `ai-assistant` Edge Function handles school shortcuts and general questions. General questions require the server-side `GEMINI_API_KEY` secret.
 - Set up the `school-reminders` Edge Function, Cron job, and email sender using the [reminders runbook](supabase/REMINDERS.md).
