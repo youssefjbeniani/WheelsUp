@@ -1,0 +1,108 @@
+.payment-receipt {
+  --receipt-line: hsl(var(--border));
+  width: min(100%, 52rem);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  overflow-wrap: anywhere;
+}
+
+.receipt-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-block-end: 1rem;
+}
+
+.receipt-sheet {
+  padding: clamp(1rem, 5vw, 3rem);
+  border: 1px solid var(--receipt-line);
+  border-radius: .75rem;
+  background: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+}
+
+.receipt-sheet-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem 2rem;
+  padding-block-end: 1.5rem;
+  border-block-end: 1px solid var(--receipt-line);
+}
+
+.receipt-sheet h1 {
+  font-size: clamp(1.5rem, 5vw, 2.125rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.receipt-reference {
+  margin-block-start: .5rem;
+  color: hsl(var(--card-foreground) / .75);
+  font-size: .875rem;
+}
+
+.receipt-issuer {
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.receipt-details {
+  display: grid;
+  gap: 1rem;
+  padding-block-start: 1.5rem;
+}
+
+.receipt-details > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  align-items: baseline;
+}
+
+.receipt-details dd {
+  text-align: end;
+  font-weight: 550;
+}
+
+.receipt-total {
+  margin-block-start: .5rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--receipt-line);
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+@media print {
+  body:has(.payment-receipt) {
+    background: white;
+  }
+
+  body:has(.payment-receipt) #root > :not(.payment-receipt),
+  .receipt-toolbar {
+    display: none;
+  }
+
+  .payment-receipt,
+  .receipt-sheet {
+    --receipt-line: #b8b8b8;
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    color: #171717;
+    background: white;
+  }
+
+  .receipt-reference {
+    color: inherit;
+  }
+
+  .receipt-sheet-header,
+  .receipt-details > div {
+    break-inside: avoid;
+  }
+}

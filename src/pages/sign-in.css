@@ -1,0 +1,798 @@
+.sign-in-page,
+.sign-in-dialog {
+  --sign-in-paper: 246 243 235;
+  --sign-in-surface: #fffdf7;
+  --sign-in-ink: #182821;
+  --sign-in-quiet: #40524a;
+  --sign-in-line: #78877d;
+  --sign-in-logo: #000;
+  --sign-in-focus: #28604b;
+  --sign-in-action: #183c2d;
+  --sign-in-action-ink: #fffdf7;
+  --sign-in-action-hover: #24513e;
+  --sign-in-error: #9b2826;
+  --sign-in-error-ground: #f8e7e0;
+  color-scheme: light;
+  color: var(--sign-in-ink);
+}
+
+.dark :is(.sign-in-page, .sign-in-dialog) {
+  --sign-in-paper: 20 33 27;
+  --sign-in-surface: #1d3026;
+  --sign-in-ink: #f6f3e9;
+  --sign-in-quiet: #d0dacd;
+  --sign-in-line: #86978b;
+  --sign-in-logo: #fff;
+  --sign-in-focus: #f5bf81;
+  --sign-in-action: #f5bf81;
+  --sign-in-action-ink: #1b271f;
+  --sign-in-action-hover: #ffcf99;
+  --sign-in-error: #ffd5cb;
+  --sign-in-error-ground: #482823;
+  color-scheme: dark;
+}
+
+.sign-in-page {
+  --sign-in-header-height: 4.75rem;
+  --sign-in-gutter: clamp(1rem, 5vw, 4rem);
+  display: grid;
+  min-height: 100svh;
+  grid-template-rows: auto 1fr;
+  background-color: rgb(var(--sign-in-paper));
+  overflow-wrap: anywhere;
+}
+
+.sign-in-top {
+  display: flex;
+  align-items: center;
+  min-height: var(--sign-in-header-height);
+  padding: max(.625rem, env(safe-area-inset-top)) max(var(--sign-in-gutter), env(safe-area-inset-right)) .625rem max(var(--sign-in-gutter), env(safe-area-inset-left));
+}
+
+.sign-in-return {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .625rem;
+  padding-inline: .75rem;
+  border: 1px solid var(--sign-in-line);
+  border-radius: .5rem;
+  background: var(--sign-in-surface);
+  color: var(--sign-in-ink);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.sign-in-return--welcome {
+  border-color: transparent;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.sign-in-return svg {
+  flex: none;
+}
+
+.sign-in-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.sign-in-stage {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: 2rem max(var(--sign-in-gutter), env(safe-area-inset-right)) max(calc(var(--sign-in-header-height) + 2rem), env(safe-area-inset-bottom)) max(var(--sign-in-gutter), env(safe-area-inset-left));
+}
+
+.sign-in-choice {
+  display: grid;
+  width: min(100%, 28rem);
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.sign-in-wordmark {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .24em;
+  color: var(--sign-in-logo);
+  font-size: clamp(1.875rem, 10vw, 4.25rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -.065em;
+  text-align: center;
+}
+
+.sign-in-mark {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  mask: url('/welcome/wheelsup-mark.png') center / 116% no-repeat;
+}
+
+.sign-in-methods,
+.sign-in-providers,
+.sign-in-form,
+.sign-in-field {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sign-in-methods {
+  width: min(100%, 18rem);
+  margin-inline: auto;
+  gap: .625rem;
+}
+
+.sign-in-providers {
+  gap: .625rem;
+}
+
+.sign-in-page :is(.sign-in-provider, .sign-in-email-trigger) {
+  width: 100%;
+  height: auto;
+  min-height: 2.875rem;
+  gap: .5rem;
+  padding: .625rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  box-shadow: none;
+  font-size: .9375rem;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+  transition: border-color 160ms, background-color 160ms, transform 120ms;
+}
+
+.sign-in-page .sign-in-provider {
+  border-color: #d7d7d9;
+  background: #fff;
+  color: #151515;
+  font-weight: 600;
+}
+
+.sign-in-page .sign-in-email-trigger {
+  background: #2d2c30;
+  color: #fff;
+  font-weight: 500;
+}
+
+.sign-in-provider-icon {
+  display: grid;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  overflow: hidden;
+}
+
+.sign-in-provider-icon img {
+  width: 1.125rem;
+  height: 1.125rem;
+  object-fit: contain;
+}
+
+.sign-in-apple-mark {
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  mask: url('/sign-in/apple.png') center calc(50% + 2px) / 2.375rem no-repeat;
+  mask-mode: luminance;
+}
+
+.sign-in-recovery {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: .5rem;
+  color: var(--sign-in-ink);
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  text-underline-offset: .28em;
+  white-space: normal;
+}
+
+.sign-in-error {
+  padding: .75rem .875rem;
+  border: 1px solid var(--sign-in-error);
+  border-radius: .5rem;
+  background: var(--sign-in-error-ground);
+  color: var(--sign-in-error);
+  font-size: .875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.sign-in-scrim {
+  background: rgb(8 18 15 / .74);
+  animation-duration: 160ms;
+}
+
+.sign-in-dialog {
+  position: fixed;
+  z-index: 50;
+  inset: 50% auto auto 50%;
+  width: min(calc(100% - 1.5rem), 27rem);
+  max-height: calc(100dvh - 1.5rem);
+  padding: clamp(1rem, 5vw, 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--sign-in-line);
+  border-radius: .875rem;
+  background: var(--sign-in-surface);
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / .2);
+  transform: translate(-50%, -50%);
+  overflow-wrap: anywhere;
+}
+
+.sign-in-dialog-title {
+  margin-block-end: 1.5rem;
+  padding-inline-end: 3rem;
+  font-size: clamp(1.25rem, 5vw, 1.65rem);
+  line-height: 1.2;
+  text-align: start;
+}
+
+.sign-in-form {
+  gap: .875rem;
+}
+
+.sign-in-field {
+  gap: .5rem;
+}
+
+.sign-in-field label {
+  line-height: 1.35;
+}
+
+.sign-in-password {
+  position: relative;
+  min-width: 0;
+}
+
+:is(.sign-in-dialog, .sign-in-recovery-page, .sign-in-desktop-email) .sign-in-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.25rem;
+  height: auto;
+  border: 1px solid var(--sign-in-line);
+  background: rgb(var(--sign-in-paper));
+  color: var(--sign-in-ink);
+  font-size: 1rem;
+}
+
+:is(.sign-in-dialog, .sign-in-recovery-page, .sign-in-desktop-email) .sign-in-input:focus {
+  border-color: var(--sign-in-focus);
+  box-shadow: none;
+}
+
+.sign-in-password .sign-in-input {
+  padding-inline-end: 54px;
+}
+
+.sign-in-icon-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: .5rem;
+  color: var(--sign-in-quiet);
+}
+
+.sign-in-visibility {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 4px;
+  transform: translateY(-50%);
+}
+
+.sign-in-close {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+}
+
+:is(.sign-in-dialog, .sign-in-recovery-page, .sign-in-desktop-email) .sign-in-submit {
+  min-height: 3.25rem;
+  height: auto;
+  padding-block: .625rem;
+  background: var(--sign-in-action);
+  color: var(--sign-in-action-ink);
+  box-shadow: none;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.sign-in-recovery {
+  justify-self: center;
+  padding-inline: .25rem;
+  text-decoration: underline;
+}
+
+.sign-in-recovery-page.sign-in-page {
+  background-image: none;
+}
+
+.sign-in-recovery-page .sign-in-top {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.sign-in-small-wordmark {
+  font-size: clamp(1.125rem, 4vw, 1.5rem);
+  line-height: 1.15;
+}
+
+.sign-in-recovery-layout {
+  display: grid;
+  width: min(100%, 52rem);
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 5vw, 4rem);
+}
+
+.sign-in-recovery-intro h1 {
+  font-size: clamp(2rem, 5.2vw, 3.5rem);
+  font-weight: 650;
+  line-height: 1.06;
+}
+
+.sign-in-recovery-intro h1:dir(ltr) {
+  letter-spacing: -.055em;
+}
+
+.sign-in-recovery-intro p {
+  max-width: 37ch;
+  margin-block-start: 1rem;
+  color: var(--sign-in-quiet);
+  line-height: 1.6;
+}
+
+.sign-in-recovery-content .sign-in-input {
+  background: var(--sign-in-surface);
+}
+
+.sign-in-recovery-status {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: .75rem;
+  border: 1px solid var(--sign-in-line);
+  border-radius: .5rem;
+  background: var(--sign-in-surface);
+  color: var(--sign-in-ink);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.sign-in-recovery-status svg {
+  flex: none;
+}
+
+.account-activation.sign-in-page {
+  background-image: none;
+}
+
+.account-activation-top {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  width: min(100%, 82rem);
+  margin-inline: auto;
+}
+
+.account-activation-top .sign-in-return {
+  background: transparent;
+}
+
+.account-activation-layout {
+  display: grid;
+  align-self: center;
+  grid-template-areas: "visual" "content";
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  width: min(100%, 82rem);
+  margin-inline: auto;
+  padding: .5rem max(var(--sign-in-gutter), env(safe-area-inset-right)) max(2.5rem, env(safe-area-inset-bottom)) max(var(--sign-in-gutter), env(safe-area-inset-left));
+}
+
+.account-activation-visual {
+  grid-area: visual;
+  min-block-size: clamp(8.5rem, 26vw, 13rem);
+  border-radius: 1.25rem;
+  background: url('/sign-in/driving-course-mobile.jpg') center 62% / cover no-repeat, var(--sign-in-surface);
+}
+
+.account-activation-content {
+  grid-area: content;
+  min-width: 0;
+}
+
+.account-activation-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 3.125rem;
+  block-size: 3.125rem;
+  margin-block-end: 1rem;
+  border: 1px solid color-mix(in srgb, var(--sign-in-line), transparent 50%);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--sign-in-action), var(--sign-in-surface) 90%);
+  color: var(--sign-in-action);
+}
+
+.account-activation-content h1 {
+  max-inline-size: 15ch;
+  color: var(--sign-in-ink);
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 650;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.account-activation-content h1:dir(ltr) {
+  letter-spacing: -.055em;
+}
+
+.account-activation-content h1:dir(rtl) {
+  max-inline-size: 19ch;
+  line-height: 1.22;
+}
+
+.account-activation-note {
+  max-inline-size: 38ch;
+  margin-block-start: .875rem;
+  color: var(--sign-in-quiet);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.account-activation-account {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  max-inline-size: 26rem;
+  margin-block-start: 1.5rem;
+  padding: .875rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--sign-in-line), transparent 55%);
+  border-radius: .75rem;
+  background: var(--sign-in-surface);
+}
+
+.account-activation-account svg {
+  flex: none;
+  color: var(--sign-in-quiet);
+}
+
+.account-activation-account p {
+  margin-block-end: .15rem;
+  color: var(--sign-in-quiet);
+  font-size: .8125rem;
+  line-height: 1.4;
+}
+
+.account-activation-account bdi {
+  display: block;
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.sign-in-page .account-activation-action {
+  width: min(100%, 26rem);
+  min-height: 3rem;
+  height: auto;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-start: 1.25rem;
+  padding: .75rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .75rem;
+  background: var(--sign-in-action);
+  color: var(--sign-in-action-ink);
+  box-shadow: none;
+  text-align: start;
+  white-space: normal;
+}
+
+.sign-in-page .account-activation-action:is(:active, :hover):not(:disabled) {
+  background: var(--sign-in-action-hover);
+}
+
+.account-activation-action:dir(rtl) .account-activation-exit {
+  transform: scaleX(-1);
+}
+
+@media (width >= 768px) {
+  .account-activation-layout {
+    grid-template-areas: "content visual";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 6rem);
+    padding-block-start: 1rem;
+    padding-block-end: max(3rem, env(safe-area-inset-bottom));
+  }
+
+  .account-activation-visual {
+    min-block-size: clamp(27rem, 64svh, 39rem);
+    border-radius: 1.5rem;
+    background-position: center 57%;
+  }
+
+  .account-activation-content {
+    padding-block: 1.25rem;
+  }
+
+  .sign-in-page .account-activation-action {
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sign-in-page .account-activation-action {
+    transition: none;
+  }
+}
+
+:is(.sign-in-page, .sign-in-dialog) :is(a, button, input):focus-visible {
+  outline: 2px solid var(--sign-in-focus);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+:is(.sign-in-page, .sign-in-dialog) :is(a, button):not(:disabled) {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sign-in-page .sign-in-provider:hover {
+    border-color: var(--sign-in-focus);
+  }
+
+  .sign-in-page .sign-in-email-trigger:hover {
+    background: #404045;
+    color: #fff;
+  }
+
+  .sign-in-page .sign-in-return:hover {
+    background: var(--sign-in-surface);
+    color: var(--sign-in-ink);
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+
+  .sign-in-page .sign-in-return--welcome:hover {
+    background: color-mix(in srgb, rgb(var(--sign-in-paper)), var(--sign-in-ink) 8%);
+  }
+
+  :is(.sign-in-dialog, .sign-in-desktop-email) .sign-in-recovery:hover {
+    text-decoration: underline;
+  }
+
+  .sign-in-icon-button:hover {
+    background: rgb(var(--sign-in-paper));
+    color: var(--sign-in-ink);
+  }
+
+  :is(.sign-in-dialog, .sign-in-recovery-page, .sign-in-desktop-email) .sign-in-submit:hover {
+    background: var(--sign-in-action-hover);
+  }
+}
+
+@media (width >= 768px) {
+  .sign-in-recovery-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .sign-in-recovery-content {
+    border-inline-start: 1px solid var(--sign-in-line);
+    padding-inline-start: clamp(1.5rem, 4vw, 3rem);
+  }
+}
+
+@media (width < 768px) {
+  .sign-in-page {
+    --sign-in-header-height: 4rem;
+    background-image:
+      linear-gradient(180deg, rgb(var(--sign-in-paper) / .16), rgb(var(--sign-in-paper) / .58) 28%, rgb(var(--sign-in-paper) / .95) 46%, rgb(var(--sign-in-paper) / .95) 72%, rgb(var(--sign-in-paper) / .34)),
+      url('/sign-in/driving-course-mobile.jpg');
+    background-size: cover;
+    background-position: center, 40% center;
+  }
+
+  .sign-in-return--welcome {
+    background: rgb(var(--sign-in-paper) / .68);
+  }
+
+  .sign-in-stage {
+    padding-block: 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.sign-in-page, .sign-in-dialog) :is(.sign-in-return, .sign-in-provider, .sign-in-email-trigger, .sign-in-input, .sign-in-submit) {
+    transition: none;
+  }
+
+  :is(.sign-in-page, .sign-in-dialog) :is(.sign-in-provider, .sign-in-email-trigger, .sign-in-submit):active {
+    transform: none;
+  }
+
+  .sign-in-scrim {
+    animation: none;
+  }
+}
+
+.sign-in-signup-title {
+  margin-block-end: .5rem;
+}
+
+.sign-in-help {
+  color: var(--sign-in-quiet);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.sign-in-signup-intro {
+  margin-block-end: 1.25rem;
+}
+
+.sign-in-auth-brand,
+.sign-in-desktop-heading,
+.sign-in-desktop-email {
+  display: none;
+}
+
+.sign-in-email-links {
+  display: grid;
+  gap: .875rem;
+}
+
+@media (width >= 768px) {
+  .sign-in-auth {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(100svh, auto);
+  }
+
+  .sign-in-auth-visual {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.75rem, 4vw, 4rem);
+    background:
+      linear-gradient(180deg, rgb(10 24 18 / .7), rgb(10 24 18 / .17) 31%, rgb(10 24 18 / .1) 59%, rgb(10 24 18 / .78)),
+      url('/sign-in/driving-course-mobile.jpg') center 58% / cover no-repeat,
+      #263a30;
+  }
+
+  .sign-in-auth-brand {
+    display: inline-flex;
+    color: #fffdf7;
+    font-size: clamp(1.65rem, 2.8vw, 2.5rem);
+  }
+
+  .sign-in-auth .sign-in-return--welcome {
+    padding-inline: .75rem;
+    background: rgb(10 24 18 / .55);
+    border-color: rgb(255 253 247 / .24);
+    color: #fffdf7;
+  }
+
+  .sign-in-auth .sign-in-return--welcome:focus-visible {
+    outline-color: #f5bf81;
+  }
+
+  .sign-in-auth .sign-in-stage {
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .sign-in-auth .sign-in-choice {
+    width: min(100%, 25rem);
+    gap: 1.25rem;
+  }
+
+  .sign-in-mobile-heading,
+  .sign-in-auth .sign-in-provider-verb {
+    display: none;
+  }
+
+  .sign-in-desktop-heading,
+  .sign-in-desktop-email {
+    display: grid;
+  }
+
+  .sign-in-desktop-heading {
+    gap: .5rem;
+  }
+
+  .sign-in-desktop-heading h1 {
+    font-size: clamp(2.125rem, 3.6vw, 3rem);
+    font-weight: 650;
+    line-height: 1.05;
+  }
+
+  .sign-in-desktop-heading h1:dir(ltr) {
+    letter-spacing: -.04em;
+  }
+
+  .sign-in-desktop-heading p,
+  .sign-in-divider {
+    color: var(--sign-in-quiet);
+    font-size: .9375rem;
+    line-height: 1.5;
+  }
+
+  .sign-in-auth .sign-in-methods {
+    width: 100%;
+  }
+
+  .sign-in-auth .sign-in-providers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+  }
+
+  .sign-in-divider {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-block-end: 1rem;
+    text-align: center;
+  }
+
+  .sign-in-divider::before,
+  .sign-in-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--sign-in-line);
+    opacity: .6;
+  }
+
+  .sign-in-desktop-email .sign-in-input {
+    background: var(--sign-in-surface);
+  }
+
+  .sign-in-desktop-email .sign-in-submit {
+    margin-block-start: .125rem;
+  }
+
+  .sign-in-desktop-email .sign-in-email-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 .75rem;
+    margin-block-start: -.375rem;
+  }
+
+  .sign-in-desktop-email .sign-in-recovery {
+    font-size: .875rem;
+    text-decoration: underline;
+  }
+
+  .sign-in-desktop-email .sign-in-recovery:hover {
+    color: var(--sign-in-action);
+  }
+}
+
+@media (width >= 768px) and (hover: hover) and (pointer: fine) {
+  .sign-in-auth .sign-in-return--welcome:hover {
+    background: rgb(10 24 18 / .8);
+    color: #fffdf7;
+  }
+}

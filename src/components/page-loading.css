@@ -1,0 +1,95 @@
+.page-loading {
+  --loading-surface: #f6f3eb;
+  --loading-ink: #182821;
+  --loading-quiet: #40524a;
+  --loading-accent: hsl(var(--brand-primary, 157 41% 27%));
+  display: grid;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  place-items: center;
+  padding: max(1.5rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right))
+    max(1.5rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+  background: var(--loading-surface);
+  color: var(--loading-ink);
+}
+
+.dark .page-loading {
+  --loading-surface: #14211b;
+  --loading-ink: #f6f3e9;
+  --loading-quiet: #d0dacd;
+  --loading-accent: hsl(var(--brand-primary, 32 85% 73%));
+}
+
+.page-loading--dashboard {
+  min-block-size: clamp(14rem, 54svh, 32rem);
+  background: transparent;
+}
+
+.page-loading-content {
+  display: grid;
+  width: min(100%, 17rem);
+  justify-items: center;
+  gap: .875rem;
+  text-align: center;
+}
+
+.page-loading-brand {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .32em;
+  margin-block-end: .625rem;
+  font-size: clamp(1.75rem, 1.3rem + 3vw, 2.625rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -.055em;
+}
+
+.page-loading-mark {
+  flex: none;
+  inline-size: .86em;
+  block-size: .86em;
+  background: currentColor;
+  mask: url('/welcome/wheelsup-mark.png') center / 116% no-repeat;
+}
+
+.page-loading-track {
+  direction: ltr;
+  inline-size: min(100%, 12rem);
+  block-size: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--loading-ink) 16%, transparent);
+}
+
+.page-loading-track::after {
+  display: block;
+  inline-size: 36%;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--loading-accent);
+  transform: translateX(89%);
+  content: '';
+}
+
+.page-loading:dir(rtl) .page-loading-track {
+  scale: -1 1;
+}
+
+.page-loading-content p {
+  color: var(--loading-quiet);
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-loading-track::after {
+    animation: page-loading-travel 1.1s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes page-loading-travel {
+  from { transform: translateX(0); }
+  to { transform: translateX(177%); }
+}
