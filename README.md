@@ -4,7 +4,11 @@ WheelsUp is a French and Tunisian Arabic driving-school management app. Staff ca
 
 **[Try the live demo](https://wheelsup-tn.netlify.app/)** · [Open the dashboard](https://wheelsup-tn.netlify.app/demo/)
 
-Explore the schedule, exam results and sample receipts in French or Tunisian Arabic. The demo is read-only, uses fictional data and requires no sign-in.
+![WheelsUp’s read-only dashboard showing a fictional driving school’s upcoming lessons and activity summary](docs/demo-dashboard.webp)
+
+**Status.** The public preview is read-only, uses fictional data and requires no sign-in. Explore the schedule, exam results and sample receipts in French or Tunisian Arabic. The full staff workflows require a configured Supabase project and a test staff account.
+
+**My contribution.** I built this personal project around lesson scheduling, student records, exams and payment receipts, with a French and Tunisian Arabic interface. I also published the read-only preview so these workflows can be explored without a school account.
 
 The frontend uses React, TypeScript and Vite. Supabase provides Auth, PostgreSQL, private document storage and Edge Functions. The source package contains no school database, login credentials or project connection. Use a fresh Supabase project and synthetic records to explore the app.
 
